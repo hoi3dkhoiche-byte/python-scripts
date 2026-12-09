@@ -1,0 +1,1 @@
+$dst = "$env:APPDATA\Code\User\snippets\python.json"; New-Item -ItemType Directory -Force (Split-Path $dst) | Out-Null; if (Test-Path $dst) { Copy-Item $dst "$dst.bak" -Force }; Copy-Item ".\python.json" $dst -Force
