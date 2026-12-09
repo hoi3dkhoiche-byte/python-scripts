@@ -1,0 +1,30 @@
+| Nhìn tham số trong `def` | Từ khóa trong đề bài | Đích thị là dạng |
+| --- | --- | --- |
+| `(values)` hoặc `(x)` / ma trận `A` | nhỏ nhất / lớn nhất / trung bình, không dùng vòng lặp, vị trí chẵn-lẻ, xóa/đổi cột, số phức | Lab 1 (`stats` / xử lý mảng) |
+| `(t, amplitude, f0, k_max)` | tổng hợp sóng vuông, sóng hài bậc lẻ, Nyquist | Lab 2 (`square_synth`) |
+| `(d, f)` hoặc `(p_tx, g_tx, g_rx, d, f)` | suy hao không gian tự do, công thức Friis, dB / dBm / dBi | Lab 2 (`fsl`) |
+| `(tx_bits, rx_wave, samples_per_bit)` / `snr_db` | nhiễu Gauss (AWGN), ngưỡng 0, tỉ lệ bit lỗi | Lab 2 (`ber`) |
+| `(bits, bitrate=1.0)` trả `(t, x)` hoặc `*_decode(x)` | `N = 200`, mã hóa / giải mã đường truyền | Lab 3 (8 bộ mã đường truyền) |
+| `(coded, n, vmin, dl)` hoặc `(s, n, vmin, vmax)` | lượng tử hóa, `L = 2^n`, từ mã `n` bit, MSB | Lab 4 (`pcm`) |
+| `(d, delta)` hoặc `(x, delta)` | hàm bậc thang, bắt đầu từ `0`, cộng/trừ `delta`, quá tải độ dốc | Lab 4 (`dm`) |
+| `(sig1, sig2)` hoặc `(tdmsig)` | ghép kênh / tách kênh, time slot, frame, tỷ lệ `2 : 1` (p:qp : qp:q) | Lab 5 (`tdm`) |
+5 cặp dễ nhầm nhất — cách tách rạch ròi trong 1 giây
+PCM vs DM (cùng Lab 4):
+Có n bit/mẫu + vmin/vmax 
+→
+→ PCM.
+Không có n, chỉ có delta cộng/trừ từ 0 
+→
+→ DM.
+NRZ-L vs NRZI (Lab 3):
+NRZ-L (Level): nhìn thẳng bit hiện tại (0 -> 1, 1 -> 0).
+NRZI (Inverted): gặp 1 mới đảo mức, gặp 0 giữ nguyên (mốc đầu 0).
+AMI vs Pseudoternary (Lab 3):
+AMI: bit 1 nhảy +1/-1, bit 0 bằng 0.
+Pseudoternary: ngược lại — bit 0 nhảy +1/-1, bit 1 bằng 0.
+Manchester vs Diff Manchester (Lab 3):
+Manchester: cố định 0 -> (+1,-1), 1 -> (-1,+1).
+Diff Manchester: so với bit trước — 0 giữ cặp, 1 đảo cặp (mốc đầu (+1,-1)).
+B8ZS vs HDB3 (Lab 3):
+B8ZS (chữ số 8): thay 8 số 0 bằng 000VB0BV (không đếm số 1).
+HDB3 (tối đa 3 số 0): thay 4 số 0 và đếm số 1 lẻ (000V) / chẵn (B00V).
